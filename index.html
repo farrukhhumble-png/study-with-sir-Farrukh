@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study with Sir Farrukh - Online Education Portal</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1e3d59;
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffc107;
+        }
+
+        header nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #ffc107;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 61, 89, 0.85), rgba(30, 61, 89, 0.95)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 700px;
+        }
+
+        .hero .btn {
+            background-color: #ffc107;
+            color: #1e3d59;
+            padding: 12px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.2s, background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .hero .btn:hover {
+            transform: scale(1.05);
+            background-color: #e0a800;
+        }
+
+        /* Container & Section Titles */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: #1e3d59;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #ffc107;
+            margin: 10px auto 0;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #1e3d59;
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-img {
+            background-color: #1e3d59;
+            color: #ffc107;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 4px solid #ffc107;
+        }
+
+        .course-img span {
+            font-size: 14px;
+            color: #fff;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        .course-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-content h4 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #1e3d59;
+        }
+
+        .course-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .course-btn {
+            display: block;
+            text-align: center;
+            background-color: #1e3d59;
+            color: #fff;
+            padding: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .course-btn:hover {
+            background-color: #ffc107;
+            color: #1e3d59;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #17252a;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Study with Sir Farrukh</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="https://youtube.com/@farrukhmumtaz5893?si=OlnHNg8GGjYtl5h1" target="_blank">YouTube Channel</a>
+            <a href="#">Notes</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Study with Sir Farrukh</h1>
+        <p>Concept-based video lectures, board exams ki behtareen tayari, aur asaan samajh mein aanay walay Biology aur Science ke lessons ab aik hi jagah.</p>
+        <a href="https://youtube.com/@farrukhmumtaz5893?si=OlnHNg8GGjYtl5h1" target="_blank" class="btn">Subscribe on YouTube</a>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="container">
+        <h2 class="section-title">Website Ki Khususiyaat</h2>
+        <div class="features">
+            <div class="card">
+                <h3>Video Lectures</h3>
+                <p>MPhil Biology qualified teacher se conceptual aur asaan lectures hasil karain.</p>
+            </div>
+            <div class="card">
+                <h3>New Syllabus Updates</h3>
+                <p>2026 ke mutabiq nai kitabon aur board exam patterns ki mukammal tayari.</p>
+            </div>
+            <div class="card">
+                <h3>Complete Concept Clear</h3>
+                <p>Ratta lagaye baghair har topic ke diagrams aur concepts ko asani se samjhain.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses Section -->
+    <section class="container">
+        <h2 class="section-title">Hamare Lectures & Courses</h2>
+        <div class="courses-grid">
+            
+            <!-- Course 1 -->
+            <div class="course-card">
+                <div class="course-img">
+                    BIOLOGY
+                    <span>10th Class (New Book)</span>
+                </div>
+                <div class="course-content">
+                    <h4>Human Digestive System</h4>
+                    <p>Absorption in Small Intestine, role of villi, blood & lymph vessels, aur board exams ke liye important diagrams ke lectures.</p>
+                    <a href="https://youtube.com/@farrukhmumtaz5893?si=OlnHNg8GGjYtl5h1" target="_blank" class="course-btn">Watch Video Lectures</a>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <div class="course-img">
+                    GENERAL SCIENCE
+                    <span>School Level</span>
+                </div>
+                <div class="course-content">
+                    <h4>Conceptual Science Lessons</h4>
+                    <p>Science ke mushkil topics ko asaan misalon aur dilchasp andaz mein seekhein taake aap ke saare concepts clear hon.</p>
+                    <a href="https://youtube.com/@farrukhmumtaz5893?si=OlnHNg8GGjYtl5h1" target="_blank" class="course-btn">Watch Video Lectures</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <a href="https://youtube.com/@farrukhmumtaz5893?si=OlnHNg8GGjYtl5h1" target="_blank">Study with Sir Farrukh</a>. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
